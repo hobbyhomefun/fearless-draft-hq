@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fearless Draft HQ — Cloud9 LoL Draft & Scouting System</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">C9</div>
+    <div>
+      <h1>Fearless Draft HQ</h1>
+      <p>League of Legends Macro Scouting &amp; Draft Management — built for Cloud9's coaching staff</p>
+    </div>
+  </div>
+  <div class="controls">
+    <label>Opponent
+      <select id="opponentSelect"></select>
+    </label>
+    <label>Format
+      <select id="modeSelect">
+        <option value="fearless" selected>Fearless Series (Bo5)</option>
+        <option value="single">Single Draft</option>
+      </select>
+    </label>
+    <label class="check">
+      <input type="checkbox" id="simOpponent" checked> Simulate opponent
+    </label>
+    <button id="newSeriesBtn" class="btn primary">New Series</button>
+    <button id="exportBtn" class="btn">Export Summary</button>
+  </div>
+</header>
+
+<div id="seriesStrip" class="series-strip"></div>
+
+<main class="layout">
+  <!-- Draft board -->
+  <section class="board card">
+    <div class="turn-banner" id="turnBanner">Loading…</div>
+    <div class="prob-wrap">
+      <div class="prob-labels"><span id="probBlueLabel">C9 52%</span><span class="prob-title">Live win probability</span><span id="probRedLabel">—</span></div>
+      <div class="prob-bar"><div id="probBlue" class="prob-blue"></div><div id="probRed" class="prob-red"></div></div>
+      <canvas id="spark" width="520" height="44"></canvas>
+    </div>
+    <div class="teams">
+      <div class="team blue">
+        <h2 id="blueName">Cloud9</h2>
+        <div class="slot-label">Bans</div>
+        <div class="slots bans" id="blueBans"></div>
+        <div class="slot-label">Picks</div>
+        <div class="slots picks" id="bluePicks"></div>
+      </div>
+      <div class="team red">
+        <h2 id="redName">Opponent</h2>
+        <div class="slot-label">Bans</div>
+        <div class="slots bans" id="redBans"></div>
+        <div class="slot-label">Picks</div>
+        <div class="slots picks" id="redPicks"></div>
+      </div>
+    </div>
+    <div class="board-actions">
+      <button id="winBlueBtn" class="btn win" disabled>Record: C9 won this game</button>
+      <button id="winRedBtn" class="btn win alt" disabled>Record: Opponent won</button>
+      <span id="boardHint" class="hint"></span>
+    </div>
+  </section>
+
+  <!-- Champion pool -->
+  <section class="pool card">
+    <div class="pool-head">
+      <h3>Champion Pool <span id="poolCount" class="muted"></span></h3>
+      <input id="searchInput" type="search" placeholder="Search champions…">
+    </div>
+    <div class="role-filters" id="roleFilters">
+      <button data-role="all" class="chip active">All</button>
+      <button data-role="top" class="chip">Top</button>
+      <button data-role="jungle" class="chip">Jungle</button>
+      <button data-role="mid" class="chip">Mid</button>
+      <button data-role="adc" class="chip">ADC</button>
+      <button data-role="support" class="chip">Support</button>
+    </div>
+    <div class="grid" id="champGrid"></div>
+    <p class="legend">Click a champion to ban or pick it. <span class="sw lock"></span> Fearless-locked (picked in an earlier game) · <span class="sw ban"></span> banned · <span class="sw picked"></span> picked</p>
+  </section>
+
+  <!-- Intel -->
+  <aside class="intel">
+    <section class="card">
+      <h3>Coach Recommendations <span id="recContext" class="muted"></span></h3>
+      <div id="recList" class="rec-list"></div>
+    </section>
+    <section class="card">
+      <h3>How to Win</h3>
+      <ul id="insightList" class="insights"></ul>
+    </section>
+    <section class="card">
+      <h3>Scout Report — <span id="scoutTeamName"></span></h3>
+      <ul id="scoutList" class="insights"></ul>
+      <h4 class="comp-title">Composition profiles</h4>
+      <div id="compProfiles"></div>
+    </section>
+  </aside>
+</main>
+
+<footer>
+  <p><strong>Sample dataset:</strong> champion meta numbers and team tendencies bundled with this demo are illustrative,
+  hand-authored to mirror the shape of professional draft data — not real GRID statistics. The data layer is a drop-in
+  replacement target for a GRID export. Fearless Draft HQ · Category 2 (LoL) · Cloud9 × JetBrains: Sky's The Limit Hackathon 2026.</p>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
